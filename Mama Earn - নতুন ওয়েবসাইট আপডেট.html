@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mama Earn - ওয়েবসাইট আপডেট নোটিশ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for clean Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* বাটনে ক্লিক বা ট্যাপ করলে নীল রঙের দাগ (Tap Highlight) বন্ধ করার জন্য */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #090d16;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* বাটনের কাস্টম স্টাইল এবং সাদা রিপল/শাইন অ্যানিমেশন */
+        .no-blue-btn {
+            outline: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+            -webkit-touch-callout: none;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+        }
+
+        .no-blue-btn:focus,
+        .no-blue-btn:active,
+        .no-blue-btn:focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.45);
+        }
+
+        .no-blue-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ক্লিক করলে সাদা ঢেউ (White Ripple) তৈরি হওয়ার অ্যানিমেশন */
+        .white-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0) 100%);
+            transform: scale(0);
+            animation: whiteRippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes whiteRippleAnim {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* বাটনের ওপর দিয়ে নিয়মিত সাদা আলোর ঝলকানি (Shimmer) */
+        .shimmer-sweep {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            animation: shimmerLoop 3.5s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmerLoop {
+            0% { left: -100%; }
+            35% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* ব্যাকগ্রাউন্ডের হালকা গ্লো ইফেক্ট */
+        .bg-glow-1 {
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, rgba(9, 13, 22, 0) 70%);
+        }
+        .bg-glow-2 {
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(9, 13, 22, 0) 70%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 relative">
+
+    <!-- ব্যাকগ্রাউন্ড ডেকোরেশন -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-glow-1 rounded-full pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-glow-2 rounded-full pointer-events-none"></div>
+
+    <!-- মেইন কার্ড কন্টেইনার -->
+    <main class="w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-slate-800/90 rounded-3xl p-6 sm:p-8 shadow-2xl relative z-10">
+        
+        <!-- টপ আপডেট ব্যাজ -->
+        <div class="flex justify-center mb-5">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-sm font-semibold tracking-wide">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+                জরুরি ওয়েবসাইট আপডেট
+            </span>
+        </div>
+
+        <!-- প্রধান শিরোনাম (Headline) -->
+        <div class="text-center space-y-2 mb-6">
+            <h1 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Mama Earn</span> এই ওয়েবসাইটের ইউআরএল বদলানো হয়েছে।
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg font-medium">
+                নতুন ওয়েবসাইটে প্রবেশ করতে <span class="text-amber-300 font-semibold underline decoration-amber-500/50 underline-offset-4">নিচের এই বাটনে ক্লিক করুন</span>
+            </p>
+        </div>
+
+        <!-- আকর্ষণীয় ফিচার লিস্ট -->
+        <div class="space-y-3 mb-7">
+            <!-- ফিচার ১ -->
+            <div class="flex items-start gap-3.5 bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-2xl">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <!-- ইউজার গ্রুপ আইকন -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-white font-semibold text-base sm:text-lg leading-tight">অবশ্যই রেফার করে ইনকাম করতে হবে</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-0.5">বন্ধুদের শেয়ার করে প্রতি রেফারে আকর্ষণীয় বোনাস ও কমিশন আয় করুন।</p>
+                </div>
+            </div>
+
+            <!-- ফিচার ২ -->
+            <div class="flex items-start gap-3.5 bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-2xl">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <!-- ফ্রি / শূন্য খরচ আইকন -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-white font-semibold text-base sm:text-lg leading-tight">ফ্রিতে ইনকাম করতে পারবেন, কোনো টাকা-পয়সা লাগবে না</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-0.5">সম্পূর্ণ বিনামূল্যে অ্যাকাউন্ট খুলে আজই কাজ শুরু করুন, কোনো ইনভেস্টমেন্ট নেই।</p>
+                </div>
+            </div>
+
+            <!-- ফিচার ৩ -->
+            <div class="flex items-start gap-3.5 bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-2xl">
+                <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <!-- ভিডিও অ্যাড আইকন -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-white font-semibold text-base sm:text-lg leading-tight">অ্যাড দেখে আনলিমিটেড ইনকাম করতে পারবেন</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-0.5">প্রতিদিন সহজ সব বিজ্ঞাপন দেখে সীমাহীন আয়ের সুযোগ লুফে নিন।</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- কল টু অ্যাকশন সেকশন -->
+        <div class="text-center space-y-3">
+            <p class="text-sm font-medium text-emerald-300">
+                নিচের এই বাটনে ক্লিক করুন এবং এই ওয়েবসাইটে যান:
+            </p>
+
+            <!-- মেইন বাটন (ক্লিক করলে কোনো নীল দাগ আসবে না, সাদা অ্যানিমেশন হবে) -->
+            <a id="mamaEarnBtn"
+               href="https://mamaearn.gt.tc/"
+               role="button"
+               class="no-blue-btn w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-white font-bold text-lg sm:text-xl shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2.5 cursor-pointer">
+                
+                <!-- নিয়মিত সাদা ঝলকানি -->
+                <span class="shimmer-sweep"></span>
+
+                <span id="btnLabel" class="relative z-10 flex items-center gap-2">
+                    <span>এই ওয়েবসাইটে যান</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </span>
+            </a>
+
+            <!-- নতুন ইউআরএল প্রদর্শনী -->
+            <div class="pt-2">
+                <span class="inline-block text-xs text-slate-400 bg-slate-950/70 px-3 py-1.5 rounded-lg border border-slate-800 select-all">
+                    নতুন লিংক: <strong class="text-emerald-400 font-medium">https://mamaearn.gt.tc/</strong>
+                </span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ফুটার -->
+    <footer class="mt-6 text-center text-xs text-slate-500 relative z-10">
+        &copy; ২০২৬ Mama Earn • সর্বস্বত্ব সংরক্ষিত
+    </footer>
+
+    <!-- বাটন ক্লিক এবং সাদা অ্যানিমেশন স্ক্রিপ্ট -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mamaEarnBtn');
+            const btnLabel = document.getElementById('btnLabel');
+            const targetUrl = 'https://mamaearn.gt.tc/';
+            let isNavigating = false;
+
+            btn.addEventListener('click', function (e) {
+                // তাৎক্ষণিক নেভিগেশন থামিয়ে আগে সাদা অ্যানিমেশনটি দেখানো হচ্ছে
+                e.preventDefault();
+
+                // বাটনের ভেতরে ক্লিক করা স্থানে সাদা রিপল (ঢেউ) তৈরি করা
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                
+                // মাউস ক্লিক বা টাচ পজিশন নির্ণয়
+                const clientX = e.clientX || (rect.left + rect.width / 2);
+                const clientY = e.clientY || (rect.top + rect.height / 2);
+
+                const x = clientX - rect.left - size / 2;
+                const y = clientY - rect.top - size / 2;
+
+                const ripple = document.createElement('span');
+                ripple.classList.add('white-ripple');
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+
+                btn.appendChild(ripple);
+
+                // বাটনের ব্যাকগ্রাউন্ডে একটি সাদা ফ্ল্যাশ গ্লো যোগ করা
+                btn.style.boxShadow = '0 0 30px rgba(255, 255, 255, 0.85)';
+
+                // অ্যানিমেশন শেষে রিপল মুছে ফেলা
+                ripple.addEventListener('animationend', () => {
+                    ripple.remove();
+                });
+
+                if (!isNavigating) {
+                    isNavigating = true;
+                    
+                    // বাটনের লেখা পরিবর্তন করে ফিডব্যাক দেখানো
+                    btnLabel.innerHTML = `
+                        <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span>ওয়েবসাইটে নেওয়া হচ্ছে...</span>
+                    `;
+
+                    // সাদা অ্যানিমেশনটি সুন্দরভাবে দেখানোর জন্য ৩৮০ মিলিসেকেন্ড পর নতুন লিংকে চলে যাবে
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 380);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
